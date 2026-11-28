@@ -6,6 +6,7 @@ from django.views import View
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import UpdateView
 from django.urls import reverse_lazy
+from django.utils import timezone
 
 # Create your views here.
 class HomeView(View):
@@ -18,7 +19,7 @@ class TaskListView(LoginRequiredMixin,View):
     def get(self,request):
         form = TaskForm()
         queryset = Task.objects.filter(user=request.user)
-        return render(request,'tasks.html',{'tasks':queryset,'form':form})
+        return render(request,'tasks.html',{'tasks':queryset,'form':form,'now':timezone.now()})
     
     def post(self,request):
         form = TaskForm(request.POST)
@@ -34,6 +35,8 @@ class CheckTaskView(View):
     def post(self,request,pk):
         task = get_object_or_404(Task,pk=pk)
         task.status = not task.status
+        if task.status:
+            task.completed_at = timezone.now()
         task.save()
         return redirect('tasks')
     

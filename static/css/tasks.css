@@ -1,0 +1,770 @@
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("../fonts/Vazirmatn-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ========================================
+   1. Variables & Reset
+======================================== */
+
+:root {
+  --primary: #635bdb;
+  --primary-dark: #5047c8;
+
+  --background: #f7f8fc;
+  --white: #ffffff;
+
+  --dark: #25263b;
+  --text: #65667a;
+  --muted: #999aab;
+
+  --border: #ededf3;
+
+  --success: #159b70;
+  --success-bg: #e8f7f0;
+
+  --warning: #d99422;
+  --warning-bg: #fff5df;
+
+  --danger: #e05262;
+  --danger-bg: #fff0f1;
+
+  /* Expired */
+  --expired: #dc4c5c;
+  --expired-bg: #fff0f1;
+  --expired-border: #ffdadd;
+
+  --shadow: 0 8px 30px rgba(40, 40, 90, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body.tasks-page {
+  font-family: "Vazirmatn", sans-serif;
+  direction: rtl;
+  text-align: right;
+  background: var(--background);
+  color: var(--dark);
+  min-height: 100vh;
+  line-height: 1.8;
+}
+
+.tasks-page a,
+.tasks-page button,
+.tasks-page input,
+.tasks-page textarea,
+.tasks-page select {
+  font-family: inherit;
+}
+
+.container {
+  width: min(850px, 92%);
+  margin: 45px auto;
+}
+
+/* ========================================
+   2. Header
+======================================== */
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: linear-gradient(120deg, #5047c8, #8179ed);
+  color: white;
+
+  padding: 30px 35px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+
+  position: relative;
+  overflow: hidden;
+
+  box-shadow: 0 10px 30px rgba(99, 91, 219, 0.17);
+}
+
+.page-header::after {
+  content: "";
+  position: absolute;
+
+  width: 190px;
+  height: 190px;
+
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.07);
+
+  left: 60px;
+  top: -110px;
+}
+
+.header-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  opacity: 0.75;
+  font-weight: 600;
+}
+
+.page-header h1 {
+  font-size: 25px;
+  font-weight: 800;
+  margin: 5px 0;
+}
+
+.page-header p {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.header-icon {
+  width: 65px;
+  height: 65px;
+
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.17);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 32px;
+  font-weight: 700;
+
+  position: relative;
+  z-index: 1;
+}
+
+/* ========================================
+   3. Sections & Headings
+======================================== */
+
+.add-task-section,
+.task-section {
+  background: var(--white);
+  padding: 27px;
+
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+
+  margin-bottom: 22px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 22px;
+}
+
+.section-heading h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.section-heading span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ========================================
+   4. Add Task Form
+======================================== */
+
+.add-task {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.form-fields {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.form-group {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+
+  padding: 10px 13px;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  background: #fafaff;
+  color: var(--dark);
+
+  font-size: 13px;
+  outline: none;
+
+  transition: 0.25s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary);
+  background: white;
+
+  box-shadow: 0 0 0 3px rgba(99, 91, 219, 0.09);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #b5b5c3;
+}
+
+/* Form Errors */
+
+.field-errors {
+  color: var(--danger);
+  font-size: 11px;
+}
+
+.field-errors ul {
+  list-style: none;
+}
+
+/* Add Button */
+
+.add-button {
+  flex-shrink: 0;
+
+  min-height: 46px;
+  padding: 0 17px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--primary);
+  color: white;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  white-space: nowrap;
+  transition: 0.25s;
+}
+
+.add-button span:first-child {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.add-button:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+
+  box-shadow: 0 5px 15px rgba(99, 91, 219, 0.2);
+}
+
+/* ========================================
+   5. Task List Heading
+======================================== */
+
+.task-count {
+  background: #f0efff;
+  color: var(--primary);
+
+  padding: 5px 12px;
+  border-radius: 20px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ========================================
+   6. Django Messages
+======================================== */
+
+.messages {
+  margin-bottom: 18px;
+}
+
+.message {
+  background: #edf8f2;
+  border: 1px solid #d1efdf;
+  color: #16845b;
+
+  padding: 11px 15px;
+  border-radius: 10px;
+
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+/* ========================================
+   7. Task Items
+======================================== */
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  padding: 16px;
+
+  background: #fcfcfe;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+
+  margin-bottom: 11px;
+
+  transition: 0.25s;
+}
+
+.task-item:hover {
+  border-color: #dcd9ff;
+  background: #ffffff;
+
+  box-shadow: 0 5px 18px rgba(40, 40, 90, 0.05);
+  transform: translateY(-2px);
+}
+
+.task-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  min-width: 0;
+  flex: 1;
+}
+
+/* ========================================
+   8. Task Checkbox
+======================================== */
+
+.check-form {
+  display: flex;
+  align-items: center;
+}
+
+.check-form input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 21px;
+  height: 21px;
+  min-width: 21px;
+
+  border: 2px solid #c9c9d8;
+  border-radius: 7px;
+
+  cursor: pointer;
+  position: relative;
+
+  transition: 0.2s;
+}
+
+.check-form input[type="checkbox"]:checked {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.check-form input[type="checkbox"]:checked::after {
+  content: "✓";
+
+  position: absolute;
+  color: white;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  top: -2px;
+  right: 3px;
+}
+
+.check-form input[type="checkbox"]:focus-visible {
+  outline: 3px solid rgba(99, 91, 219, 0.2);
+  outline-offset: 2px;
+}
+
+/* ========================================
+   9. Task Details
+======================================== */
+
+.task-details {
+  min-width: 0;
+}
+
+.task-title {
+  display: block;
+
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+
+  overflow-wrap: anywhere;
+  cursor: pointer;
+
+  margin-bottom: 6px;
+}
+
+.task-meta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+/* Status Badges */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 4px 9px;
+  border-radius: 7px;
+
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.badge-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.badge-expired {
+  background: var(--expired-bg);
+  color: var(--expired);
+  border: 1px solid var(--expired-border);
+}
+
+.badge-date {
+  background: #f0efff;
+  color: var(--primary);
+}
+
+/* Completed Tasks */
+
+.task-done {
+  background: #fafcfb;
+}
+
+.task-done .task-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* ========================================
+   10. Task Action Buttons
+======================================== */
+
+.task-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.action-button {
+  text-decoration: none;
+
+  padding: 6px 12px;
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  border: 1px solid transparent;
+  transition: 0.2s;
+}
+
+.action-button.edit {
+  color: #318ca4;
+  background: #edf8fb;
+  border-color: #d8eff4;
+}
+
+.action-button.edit:hover {
+  background: #318ca4;
+  color: white;
+}
+
+.action-button.delete {
+  color: var(--danger);
+  background: var(--danger-bg);
+  border-color: #ffe0e3;
+}
+
+.action-button.delete:hover {
+  background: var(--danger);
+  color: white;
+}
+
+/* ========================================
+   11. Empty State
+======================================== */
+
+.empty-state {
+  text-align: center;
+
+  padding: 45px 15px;
+
+  background: #fafaff;
+  border: 1px dashed #dcd9ef;
+  border-radius: 13px;
+}
+
+.empty-icon {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.empty-state h3 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.empty-state p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ========================================
+   12. Page Footer
+======================================== */
+
+.page-footer {
+  text-align: center;
+  padding: 5px 0 25px;
+}
+
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  text-decoration: none;
+  color: var(--primary);
+
+  background: #efeeff;
+
+  padding: 10px 20px;
+  border-radius: 10px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: 0.25s;
+}
+
+.btn-back:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-back span {
+  font-size: 18px;
+}
+
+/* ========================================
+   13. Responsive Design
+======================================== */
+
+@media (max-width: 600px) {
+  .container {
+    width: 94%;
+    margin: 20px auto;
+  }
+
+  /* Header */
+
+  .page-header {
+    padding: 23px 20px;
+    border-radius: 15px;
+  }
+
+  .page-header h1 {
+    font-size: 21px;
+  }
+
+  .page-header p {
+    font-size: 11px;
+  }
+
+  .header-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 24px;
+    border-radius: 13px;
+  }
+
+  /* Sections */
+
+  .add-task-section,
+  .task-section {
+    padding: 19px 15px;
+    border-radius: 14px;
+  }
+
+  .section-heading h2 {
+    font-size: 16px;
+  }
+
+  /* Add Task Form */
+
+  .add-task {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-fields {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .form-group {
+    width: 100%;
+  }
+
+  .add-button {
+    width: 100%;
+  }
+
+  /* Task Items */
+
+  .task-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+    padding: 14px 12px;
+  }
+
+  .task-info {
+    width: 100%;
+  }
+
+  .task-buttons {
+    width: 100%;
+    justify-content: flex-start;
+    padding-right: 34px;
+  }
+
+  .action-button {
+    flex: 1;
+    text-align: center;
+    padding: 8px;
+  }
+
+  .task-title {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 350px) {
+  .page-header h1 {
+    font-size: 18px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .task-meta {
+    gap: 5px;
+  }
+
+  .badge {
+    font-size: 9px;
+  }
+}
+
+/* Css for time picker */
+.time-input {
+  width: 100%;
+  height: 46px;
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  background: #fff;
+  color: #374151;
+  font-family: inherit;
+  font-size: 15px;
+  direction: ltr;
+  text-align: right;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.time-input:hover {
+  border-color: #9ca3af;
+}
+
+.time-input:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.time-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.7;
+  width: 20px;
+  height: 20px;
+}
