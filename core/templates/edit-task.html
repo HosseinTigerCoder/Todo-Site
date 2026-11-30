@@ -138,7 +138,20 @@
                         </div>
                     {% endif %}
                 </div>
+                <!-- Reminder Time Field -->
+                <div class="form-group">
+                    <label for="{{ form.reminder_time.id_for_label }}">
+                        تاریخ یادآوری
+                    </label>
 
+                    {{ form.reminder_time }}
+
+                    {% if form.reminder_time.errors %}
+                        <div class="field-error">
+                            {{ form.reminder_time.errors }}
+                        </div>
+                    {% endif %}
+                </div>
 
                 <!-- Status Checkbox -->
                 <div class="status-wrapper">

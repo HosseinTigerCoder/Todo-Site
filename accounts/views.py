@@ -58,11 +58,11 @@ def change_password(request):
         user.password = make_password(new_password)
         user.save()
 
-        return redirect('change_password_done')
+        return redirect('password_changed.html')
     return render(request,'change-password.html')
 
 def change_password_done(request):
-    return render(request,'change-password-done.html')
+    return render(request,'password_changed.html')
 
 def send_email_reset(request):
     if request.method == 'POST':
@@ -91,9 +91,9 @@ def send_email_reset(request):
             recipient_list= [email],
             html_message=html_message)
         
-        return render(request,'reset_email_sent.html')
+        return render(request,'password_reset_email_sent.html')
     
-    return render(request,'reset_email.html')
+    return render(request,'reset_password_email.html')
 
 def reset_form(request,token):
     reset_obj = get_object_or_404(PasswordToken,token=token)

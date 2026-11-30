@@ -7,8 +7,16 @@ from django.utils import timezone
 from datetime import datetime
 
 class EditTaskForm(forms.ModelForm):
-    reminder_date = JalaliDateField(label='تاریخ',widget=AdminJalaliDateWidget({'placeholder':date2jalali(timezone.now()).strftime('%Y/%m/%d %H:%M:%S')}))
-
+    reminder_date = JalaliDateField(label='تاریخ',widget=AdminJalaliDateWidget({'placeholder':date2jalali(timezone.now()).strftime('%Y/%m/%d')}))
+    reminder_time = forms.TimeField(
+        label='افزودن زمان یادآوری',
+        required=False,
+        widget=forms.TimeInput(attrs={
+            'type': 'time',
+            'class': 'form-input time-input',
+            'step': '60'
+        })
+    )
     class Meta:
         model = Task
         exclude = ['user']
@@ -16,7 +24,25 @@ class EditTaskForm(forms.ModelForm):
             'title':'عنوان',
             'status':'وضعیت',
         }
+        
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
 
+        if self.instance.reminder_date:
+            reminder = timezone.localtime(self.instance.reminder_date)
+
+        self.initial['reminder_time'] = reminder.time()
+
+    def clean(self):
+        self.cleaned_data = super().clean()
+        reminder_date = self.cleaned_data.get('reminder_date')
+        reminder_time = self.cleaned_data.get('reminder_time')
+        if reminder_date and reminder_time:
+            reminder_datetime = datetime.combine(reminder_date,reminder_time)
+            self.cleaned_data['reminder_date'] = timezone.make_aware(reminder_datetime,timezone.get_current_timezone())
+        else:
+            self.cleaned_data['reminder_date'] = None
+        return self.cleaned_data
 
 class TaskForm(forms.ModelForm):
 
@@ -47,7 +73,7 @@ class TaskForm(forms.ModelForm):
 
     class Meta:
         model = Task
-        exclude = ['user', 'status', 'reminder_date']
+        exclude = ['user', 'status']
 
 
     def clean(self):

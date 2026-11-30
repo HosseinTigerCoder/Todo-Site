@@ -1,0 +1,373 @@
+/* ========================================
+   1. Variables & Reset
+======================================== */
+
+:root {
+  --primary: #635bdb;
+  --primary-dark: #5047c8;
+  --secondary: #8b82f6;
+
+  --dark: #20213a;
+  --text: #55566b;
+  --muted: #9293a5;
+
+  --background: #f7f8fc;
+  --white: #ffffff;
+
+  --border: #ececf3;
+
+  --error: #dc4c5c;
+  --error-bg: #fff0f1;
+
+  --shadow: 0 12px 40px rgba(40, 40, 90, 0.09);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+input,
+button,
+select,
+textarea {
+  font-family: Vazirmatn, Vazir, sans-serif;
+}
+
+/* ========================================
+   2. Page Layout
+======================================== */
+
+.signup-page {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 35px 16px;
+
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(139, 130, 246, 0.13),
+      transparent 30%
+    ),
+    radial-gradient(circle at 90% 85%, rgba(99, 91, 219, 0.1), transparent 30%),
+    var(--background);
+}
+
+/* ========================================
+   3. Signup Container
+======================================== */
+
+.signup-container {
+  width: 100%;
+  max-width: 460px;
+
+  padding: 40px 38px 30px;
+
+  background: var(--white);
+
+  border: 1px solid rgba(236, 236, 243, 0.9);
+  border-radius: 22px;
+
+  box-shadow: var(--shadow);
+}
+
+/* ========================================
+   4. Signup Header
+======================================== */
+
+.signup-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.signup-icon {
+  width: 62px;
+  height: 62px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 18px;
+
+  color: var(--white);
+  font-size: 30px;
+
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+
+  border-radius: 20px;
+
+  box-shadow: 0 8px 20px rgba(99, 91, 219, 0.25);
+}
+
+.header-label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: var(--secondary);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.signup-header h1 {
+  margin-bottom: 10px;
+
+  color: var(--dark);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.signup-header p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* ========================================
+   5. Signup Form
+======================================== */
+
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+
+/* Django form.as_p */
+
+.signup-form p {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin: 0;
+}
+
+.signup-form p label {
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.signup-form input,
+.signup-form select,
+.signup-form textarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+
+  padding: 11px 14px;
+
+  color: var(--dark);
+  font-size: 13px;
+
+  background: #fafaff;
+
+  border: 1px solid var(--border);
+  border-radius: 10px;
+
+  outline: none;
+
+  transition: 0.25s ease;
+}
+
+.signup-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.signup-form input::placeholder,
+.signup-form textarea::placeholder {
+  color: #b2b2c0;
+}
+
+.signup-form input:hover,
+.signup-form select:hover,
+.signup-form textarea:hover {
+  border-color: #d4d1f8;
+}
+
+.signup-form input:focus,
+.signup-form select:focus,
+.signup-form textarea:focus {
+  background: var(--white);
+  border-color: var(--primary);
+
+  box-shadow: 0 0 0 4px rgba(99, 91, 219, 0.09);
+}
+
+/* ========================================
+   6. Help Text
+======================================== */
+
+.signup-form .helptext {
+  display: block;
+
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+.signup-form ul:not(.errorlist) {
+  padding-right: 20px;
+
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 2;
+}
+
+/* ========================================
+   7. Error Messages
+======================================== */
+
+.signup-form .errorlist,
+.form-errors .errorlist {
+  margin: 0;
+  padding: 10px 13px;
+
+  color: var(--error);
+  font-size: 11px;
+  line-height: 1.9;
+
+  background: var(--error-bg);
+
+  border: 1px solid #ffdadd;
+  border-radius: 9px;
+
+  list-style: none;
+}
+
+.form-errors {
+  margin-bottom: 5px;
+}
+
+.signup-form p:has(.errorlist) input,
+.signup-form p:has(.errorlist) select,
+.signup-form p:has(.errorlist) textarea {
+  border-color: #f1a5ad;
+}
+
+/* ========================================
+   8. Signup Button
+======================================== */
+
+.signup-button {
+  width: 100%;
+  min-height: 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 5px;
+  padding: 12px 18px;
+
+  color: var(--white);
+  font-size: 14px;
+  font-weight: bold;
+
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+
+  border: none;
+  border-radius: 11px;
+
+  cursor: pointer;
+
+  box-shadow: 0 7px 16px rgba(99, 91, 219, 0.2);
+
+  transition: 0.25s ease;
+}
+
+.signup-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow: 0 10px 22px rgba(99, 91, 219, 0.3);
+}
+
+.button-icon {
+  font-size: 19px;
+  transition: transform 0.25s ease;
+}
+
+.signup-button:hover .button-icon {
+  transform: translateX(-4px);
+}
+
+/* ========================================
+   9. Footer
+======================================== */
+
+.signup-footer {
+  margin-top: 25px;
+  padding-top: 20px;
+
+  text-align: center;
+
+  border-top: 1px solid var(--border);
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  color: var(--muted);
+  font-size: 12px;
+
+  text-decoration: none;
+
+  transition: 0.2s ease;
+}
+
+.back-button:hover {
+  color: var(--primary);
+}
+
+.back-button span {
+  font-size: 18px;
+}
+
+/* ========================================
+   10. Responsive Design
+======================================== */
+
+@media (max-width: 480px) {
+  .signup-page {
+    padding: 20px 13px;
+  }
+
+  .signup-container {
+    padding: 32px 22px 25px;
+    border-radius: 18px;
+  }
+
+  .signup-header h1 {
+    font-size: 21px;
+  }
+
+  .signup-header p {
+    font-size: 12px;
+  }
+
+  .signup-form input,
+  .signup-form select,
+  .signup-form textarea {
+    min-height: 46px;
+  }
+
+  .signup-button {
+    min-height: 48px;
+  }
+}

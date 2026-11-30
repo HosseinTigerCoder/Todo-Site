@@ -137,6 +137,19 @@
                 </div>
             {% endif %}
 
+            <!-- Filter Section -->
+            <form method="GET" class="filter-form">
+                <label for="period">نمایش وظایف: </label>
+                <select name="period" id="period" onchange="this.form.submit()">
+                    <option value="today" {% if selected_period == 'today' %}selected{% endif %}>امروز</option>
+                    <option value="tomorrow" {% if selected_period == 'tomorrow' %}selected{% endif %}>فردا</option>
+                    <option value="week" {% if selected_period == 'week' %}selected{% endif %}>7 روز آینده</option>
+                    <option value="expired" {% if selected_period == 'expired' %}selected{% endif %}>منقضی شده</option>
+                    <option value="no_date" {% if selected_period == 'no_date' %}selected{% endif %}>بدون تاریخ</option>
+                    <option value="all" {% if selected_period == 'all' %}selected{% endif %}>همه وظایف</option>
+                </select>
+            </form>
+
             <!-- Tasks -->
             <ul class="task-list">
 
@@ -182,7 +195,7 @@
                                             تکمیل شده در 📅
                                             {{ task.completed_at|to_jalali:"%Y/%m/%d" }}
                                         </span>
-                                    {% elif task.reminder_date and task.reminder_date < now  %}
+                                    {% elif task.reminder_date and task.reminder_date < today  %}
                                         <span class="badge badge-expired">
                                             <span class="status-dot"></span>
                                             منقضی شده
@@ -191,7 +204,7 @@
                                         <span class="badge badge-date">
                                             📅
                                             {{ task.reminder_date|to_jalali:"%Y/%m/%d" }}
-                                            {% if task.reminder_date %}
+                                            {% if task.reminder_date and task.reminder_date|date:"H:i" != "00:00" %}
                                             - 🕒 {{ task.reminder_date|date:"H:i" }}
                                             {% endif %}
                                         </span>
@@ -204,12 +217,14 @@
                                         <span class="badge badge-date">
                                             📅
                                             {{ task.reminder_date|to_jalali:"%Y/%m/%d" }}
-                                            {% if task.reminder_date %}
+                                            {% if task.reminder_date and task.reminder_date|date:"H:i" != "00:00" %}
                                             - 🕒 {{ task.reminder_date|date:"H:i" }}
                                             {% endif %}
                                         </span>
                                         {% if task.priority == 3 %}
                                         <span class="badge badge-expired">اهمیت: زیاد</span>
+                                        {% elif task.priority == 2 %}
+                                        <span class="badge badge-warning">اهمیت: متوسط</span>
                                         {% endif %}
                                     {% endif %}
 

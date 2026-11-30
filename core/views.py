@@ -7,6 +7,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import UpdateView
 from django.urls import reverse_lazy
 from django.utils import timezone
+from datetime import datetime,time,timedelta
 
 # Create your views here.
 class HomeView(View):
@@ -17,9 +18,33 @@ class TaskListView(LoginRequiredMixin,View):
     login_url = 'login'
     
     def get(self,request):
-        form = TaskForm()
+        today = timezone.localdate()
+        period = request.GET.get('period','today')
         queryset = Task.objects.filter(user=request.user)
-        return render(request,'tasks.html',{'tasks':queryset,'form':form,'now':timezone.now()})
+        tz = timezone.get_current_timezone()
+        start_today = timezone.make_aware(datetime.combine(today,time.min),tz)
+        start_tomorrow = timezone.make_aware(datetime.combine(today + timedelta(days=1),time.min),tz)
+
+        if period == 'today':
+            queryset = queryset.filter(reminder_date__gte=start_today,reminder_date__lt=start_tomorrow)
+        elif period == 'tomorrow':
+            end = timezone.make_aware(datetime.combine(today + timedelta(days=2),time.min),tz)
+            queryset = queryset.filter(reminder_date__gte=start_tomorrow,reminder_date__lt=end)
+        elif period == 'week':
+            end = timezone.make_aware(datetime.combine(today + timedelta(days=8),time.min),tz)
+            queryset = queryset.filter(reminder_date__gte=start_today,reminder_date__lt=end)
+        elif period == 'expired':
+            queryset = queryset.filter(reminder_date__lt=start_today,status=False)
+        elif period == 'no_date':
+            queryset = queryset.filter(reminder_date__isnull=True)
+        elif period == 'all':
+            pass
+        else:
+            period = 'today'
+            queryset = queryset.filter(reminder_date__gte=start_today,reminder_date__lt=start_tomorrow)
+            
+        form = TaskForm()
+        return render(request,'tasks.html',{'tasks':queryset,'form':form,'today':start_today,'selected_period':period})
     
     def post(self,request):
         form = TaskForm(request.POST)

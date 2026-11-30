@@ -3,8 +3,8 @@ from .models import User
 
 class Signup_Form(forms.ModelForm):
 
-    password = forms.CharField(widget=forms.PasswordInput)
-    confirm_password = forms.CharField(widget=forms.PasswordInput)
+    password = forms.CharField(label='کلمه عبور',widget=forms.PasswordInput)
+    confirm_password = forms.CharField(label='تکرار کلمه عبور',widget=forms.PasswordInput)
 
 
     class Meta:
@@ -13,11 +13,9 @@ class Signup_Form(forms.ModelForm):
         labels = {
             'phone':'شماره تلفن',
             'fullname':'نام کاربری',
-            'password':'کلمه عبور',
-            'confirm_password':'تکرار کلمه عبور',
         }
     
-    def clean_password2(self):
+    def clean(self):
         p1 = self.cleaned_data.get('password')
         p2 = self.cleaned_data.get('confirm_password')
         if p1 != p2:

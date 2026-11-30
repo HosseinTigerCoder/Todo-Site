@@ -1,61 +1,223 @@
+
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بازیابی رمز عبور</title>
 </head>
-<body style="margin:0;padding:0;background-color:#f3f4f6;direction:rtl;text-align:right;">
 
-<table width="100%" cellpadding="0" cellspacing="0" style="background-color:#f3f4f6;padding:20px;">
+<body style="
+    margin: 0;
+    padding: 0;
+    background-color: #f7f8fc;
+    direction: rtl;
+    text-align: right;
+">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0"
+       role="presentation"
+       style="background-color:#f7f8fc;padding:35px 15px;">
+
     <tr>
         <td align="center">
 
-            <table width="100%" cellpadding="0" cellspacing="0"
-                   style="max-width:420px;background:#ffffff;border-radius:16px;padding:24px;
-                          font-family:Tahoma, Arial, sans-serif;
-                          box-shadow:0 10px 30px rgba(0,0,0,0.1);">
+            <!-- Main Card -->
+            <table width="100%" cellpadding="0" cellspacing="0" border="0"
+                   role="presentation"
+                   style="
+                       max-width:460px;
+                       background:#ffffff;
+                       border-radius:18px;
+                       overflow:hidden;
+                       box-shadow:0 8px 30px rgba(40,40,90,0.07);
+                       font-family:Tahoma,Arial,sans-serif;
+                   ">
 
+                <!-- Top Accent -->
                 <tr>
-                    <td style="text-align:center;font-size:48px;">
-                        🔐
+                    <td style="
+                        height:5px;
+                        background:#635bdb;
+                        font-size:0;
+                        line-height:0;
+                    ">
+                        &nbsp;
                     </td>
                 </tr>
 
+                <!-- Content -->
                 <tr>
-                    <td style="padding-top:10px;color:#111827;font-size:20px;font-weight:bold;text-align:center;">
-                        بازیابی رمز عبور
+                    <td style="padding:35px 30px 30px;">
+
+                        <!-- Icon -->
+                        <table width="100%" cellpadding="0" cellspacing="0"
+                               role="presentation">
+                            <tr>
+                                <td align="center">
+
+                                    <div style="
+                                        width:75px;
+                                        height:75px;
+                                        line-height:75px;
+                                        background:#f0efff;
+                                        border-radius:20px;
+                                        font-size:35px;
+                                        text-align:center;
+                                    ">
+                                        🔐
+                                    </div>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Title -->
+                        <table width="100%" cellpadding="0" cellspacing="0"
+                               role="presentation">
+
+                            <tr>
+                                <td style="
+                                    padding-top:22px;
+                                    color:#8b82f6;
+                                    font-size:10px;
+                                    font-weight:bold;
+                                    letter-spacing:2px;
+                                    text-align:center;
+                                ">
+                                    ACCOUNT RECOVERY
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="
+                                    padding-top:10px;
+                                    color:#20213a;
+                                    font-size:21px;
+                                    font-weight:bold;
+                                    text-align:center;
+                                ">
+                                    بازیابی رمز عبور
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="
+                                    padding-top:14px;
+                                    color:#55566b;
+                                    font-size:13px;
+                                    line-height:2.2;
+                                    text-align:center;
+                                ">
+                                    برای حساب کاربری شما درخواست بازیابی رمز عبور ثبت شده است.
+                                    برای تعیین رمز عبور جدید، روی دکمه زیر کلیک کنید.
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <!-- Button -->
+                        <table width="100%" cellpadding="0" cellspacing="0"
+                               role="presentation">
+
+                            <tr>
+                                <td align="center" style="padding:28px 0;">
+
+                                    <a href="{{ reset_link }}"
+                                       style="
+                                           display:inline-block;
+                                           padding:14px 32px;
+                                           background-color:#635bdb;
+                                           color:#ffffff;
+                                           text-decoration:none;
+                                           border-radius:11px;
+                                           font-size:14px;
+                                           font-weight:bold;
+                                       ">
+                                        تغییر رمز عبور
+                                    </a>
+
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <!-- Security Notice -->
+                        <table width="100%" cellpadding="0" cellspacing="0"
+                               role="presentation">
+
+                            <tr>
+                                <td style="
+                                    padding:14px 15px;
+                                    background:#f7f8fc;
+                                    border:1px solid #ececf3;
+                                    border-radius:10px;
+                                    color:#77788b;
+                                    font-size:12px;
+                                    line-height:2;
+                                ">
+                                    <strong style="color:#55566b;">
+                                        نکته امنیتی:
+                                    </strong>
+
+                                    اگر شما درخواست بازیابی رمز عبور نداده‌اید،
+                                    این ایمیل را نادیده بگیرید.
+                                    رمز عبور شما بدون دسترسی به لینک بازیابی تغییر نخواهد کرد.
+                                </td>
+                            </tr>
+
+                        </table>
+
+                        <!-- Direct Link -->
+                        <table width="100%" cellpadding="0" cellspacing="0"
+                               role="presentation">
+
+                            <tr>
+                                <td style="
+                                    padding-top:22px;
+                                    color:#9293a5;
+                                    font-size:11px;
+                                    line-height:2;
+                                    text-align:center;
+                                ">
+                                    اگر دکمه بالا کار نکرد، لینک زیر را در مرورگر خود کپی کنید:
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td style="
+                                    padding-top:8px;
+                                    text-align:center;
+                                    direction:ltr;
+                                    word-break:break-all;
+                                ">
+                                    <a href="{{ reset_link }}"
+                                       style="
+                                           color:#635bdb;
+                                           font-size:11px;
+                                           text-decoration:none;
+                                       ">
+                                        {{ reset_link }}
+                                    </a>
+                                </td>
+                            </tr>
+
+                        </table>
+
                     </td>
                 </tr>
 
+                <!-- Footer -->
                 <tr>
-                    <td style="padding-top:16px;color:#374151;font-size:14px;line-height:1.9;">
-                        شما درخواست بازیابی رمز عبور داده‌اید.
-                        برای تنظیم رمز عبور جدید، روی دکمه زیر کلیک کنید:
-                    </td>
-                </tr>
-
-                <tr>
-                    <td align="center" style="padding:24px 0;">
-                        <a href="{{ reset_link }}"
-                           style="background:#4f46e5;color:#ffffff;text-decoration:none;
-                                  padding:12px 26px;border-radius:12px;
-                                  display:inline-block;font-size:14px;">
-                            تغییر رمز عبور
-                        </a>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td style="color:#6b7280;font-size:12px;line-height:1.8;">
-                        اگر شما این درخواست را ثبت نکرده‌اید،
-                        این ایمیل را نادیده بگیرید.
-                    </td>
-                </tr>
-
-                <tr>
-                    <td style="padding-top:20px;color:#9ca3af;font-size:11px;text-align:center;">
-                        © {{ site_name }}
+                    <td style="
+                        padding:18px 20px;
+                        background:#fafaff;
+                        border-top:1px solid #ececf3;
+                        color:#9293a5;
+                        font-size:11px;
+                        text-align:center;
+                    ">
+                        © {{ site_name }} - تمامی حقوق محفوظ است.
                     </td>
                 </tr>
 
@@ -63,6 +225,7 @@
 
         </td>
     </tr>
+
 </table>
 
 </body>
