@@ -161,51 +161,57 @@ body.tasks-page {
   justify-content: space-between;
   align-items: center;
 
-  margin-bottom: 22px;
+  margin-bottom: 15px;
 }
 
 .section-heading h2 {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
   color: var(--dark);
 }
 
 .section-heading span {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--muted);
 }
 
 /* ========================================
-   4. Add Task Form
+   4. Add Task Form - Two Row Grid
 ======================================== */
 
 .add-task {
-  display: flex;
-  align-items: flex-end;
-  gap: 12px;
+  width: 100%;
 }
 
 .form-fields {
-  flex: 1;
-  min-width: 0;
+  display: grid;
 
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  /* دو ستون بزرگ برای عنوان و دسته‌بندی */
+  grid-template-columns: 1.4fr 1.4fr 1fr;
+
+  gap: 15px 13px;
+
+  align-items: start;
 }
 
 .form-group {
-  flex: 1;
   min-width: 0;
 
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
+}
+
+/* عنوان و دسته‌بندی فضای بیشتری داشته باشند */
+
+.title-group,
+.category-group {
+  min-width: 0;
 }
 
 .form-group label {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--text);
 }
@@ -216,9 +222,9 @@ body.tasks-page {
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: 46px;
+  min-height: 44px;
 
-  padding: 10px 13px;
+  padding: 9px 12px;
 
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -241,29 +247,13 @@ body.tasks-page {
   box-shadow: 0 0 0 3px rgba(99, 91, 219, 0.09);
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: #b5b5c3;
-}
-
-/* Form Errors */
-
-.field-errors {
-  color: var(--danger);
-  font-size: 11px;
-}
-
-.field-errors ul {
-  list-style: none;
-}
-
-/* Add Button */
+/* دکمه افزودن */
 
 .add-button {
-  flex-shrink: 0;
+  min-height: 44px;
+  align-self: end;
 
-  min-height: 46px;
-  padding: 0 17px;
+  padding: 0 14px;
 
   border: none;
   border-radius: 10px;
@@ -271,7 +261,7 @@ body.tasks-page {
   background: var(--primary);
   color: white;
 
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
 
   cursor: pointer;
@@ -279,21 +269,20 @@ body.tasks-page {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 6px;
 
   white-space: nowrap;
   transition: 0.25s;
 }
 
 .add-button span:first-child {
-  font-size: 22px;
+  font-size: 21px;
   line-height: 1;
 }
 
 .add-button:hover {
   background: var(--primary-dark);
   transform: translateY(-2px);
-
   box-shadow: 0 5px 15px rgba(99, 91, 219, 0.2);
 }
 

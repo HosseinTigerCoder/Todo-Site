@@ -16,11 +16,15 @@ class Signup_Form(forms.ModelForm):
         }
     
     def clean(self):
-        p1 = self.cleaned_data.get('password')
-        p2 = self.cleaned_data.get('confirm_password')
-        if p1 != p2:
+        cleaned_data = super().clean()
+
+        p1 = cleaned_data.get('password')
+        p2 = cleaned_data.get('confirm_password')
+
+        if p1 and p2 and p1 != p2:
             raise forms.ValidationError('کلمه های عبور یکی نیستند')
-        return p2
+
+        return cleaned_data
     
     def save(self, commit=True):
         user = super().save(commit=False)

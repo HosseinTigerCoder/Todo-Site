@@ -1,0 +1,114 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مدیریت دسته‌بندی‌ها</title>
+
+    <link rel="stylesheet" href="{% static 'css/categories.css' %}">
+</head>
+<body>
+
+    <main class="page-container">
+
+        <header class="page-header">
+            <div>
+                <span class="subtitle">مدیریت وظایف</span>
+                <h1>دسته‌بندی‌های من</h1>
+                <p>وظایف خود را با دسته‌بندی‌های مختلف مرتب کن.</p>
+            </div>
+
+            <a href="{% url 'tasks' %}" class="back-link">
+                بازگشت به وظایف
+            </a>
+        </header>
+        {% if messages %}
+        <div id="message-box" class="message">
+            {% for message in messages %}
+            <p class="message-item {{ message.tags }}" >
+                {{ message }}
+            </p>
+            {% endfor %}
+        </div>
+        {% endif %}
+        <section class="content-grid">
+
+            <!-- فرم ساخت دسته‌بندی -->
+            <div class="form-card">
+                <div class="section-heading">
+                    <span class="heading-icon">＋</span>
+                    <div>
+                        <h2>دسته‌بندی جدید</h2>
+                        <p>یک دسته‌بندی برای وظایفت ایجاد کن.</p>
+                    </div>
+                </div>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="{{ form.name.id_for_label }}">
+                            {{ form.name.label }}
+                        </label>
+
+                        {{ form.name }}
+
+                        {% for error in form.name.errors %}
+                            <p class="error-message">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                    {% for error in form.non_field_errors %}
+                        <p class="error-message">{{ error }}</p>
+                    {% endfor %}
+
+                    <button type="submit" class="submit-button">
+                        افزودن دسته‌بندی
+                    </button>
+                </form>
+            </div>
+
+            <!-- لیست دسته‌بندی‌ها -->
+            <div class="categories-card">
+                <div class="section-heading">
+                    <span class="heading-icon">▦</span>
+                    <div>
+                        <h2>دسته‌بندی‌های ثبت‌شده</h2>
+                        <p>فهرست دسته‌بندی‌های شما</p>
+                    </div>
+                </div>
+
+                <div class="categories-list">
+                    {% for category in categories %}
+                        <div class="category-item">
+                            <div class="category-info">
+                                <span class="category-icon">📁</span>
+                                <span>{{ category.name }}</span>
+                            </div>
+                            <a href="{% url 'category_edit' category.pk %}"
+                               class="category-action edit">
+                               ویرایش
+                            </a>
+                            <a href="{% url 'category_delete' category.pk %}"
+                               class="category-action delete">
+                            حذف
+                            </a>
+                        </div>
+                    {% empty %}
+                        <div class="empty-state">
+                            <span>📂</span>
+                            <h3>هنوز دسته‌بندی نداری!</h3>
+                            <p>اولین دسته‌بندی خودت را ایجاد کن.</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

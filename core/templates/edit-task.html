@@ -107,6 +107,20 @@
                     {% endif %}
                 </div>
 
+                <!-- Category Field -->
+                <div class="form-group">
+                    <label for="{{ form.category.id_for_label }}">
+                        دسته بندی
+                    </label>
+
+                    {{ form.category }}
+
+                    {% if form.category.errors %}
+                        <div class="field-error">
+                            {{ form.category.errors }}
+                        </div>
+                    {% endif %}
+                </div>
 
                 <!-- Priority Field -->
                 <div class="form-group">
@@ -141,7 +155,7 @@
                 <!-- Reminder Time Field -->
                 <div class="form-group">
                     <label for="{{ form.reminder_time.id_for_label }}">
-                        تاریخ یادآوری
+                        ساعت یادآوری
                     </label>
 
                     {{ form.reminder_time }}

@@ -30,6 +30,7 @@
         </header>
 
         <!-- Add Task Section -->
+
         <section class="add-task-section">
 
             <div class="section-heading">
@@ -38,11 +39,6 @@
             </div>
 
             <form action="" method="POST" class="add-task">
-                {% if form.errors %}
-                    <div class="field-errors">
-                        {{ form.errors }}
-                    </div>
-                {% endif %}
 
                 {% csrf_token %}
 
@@ -54,10 +50,9 @@
 
                 <div class="form-fields">
 
-                    <!-- Title Field -->
-                    <div class="form-group">
+                    <!-- Title -->
+                    <div class="form-group title-group">
                         {{ form.title.label }}
-
                         {{ form.title }}
 
                         {% if form.title.errors %}
@@ -67,10 +62,21 @@
                         {% endif %}
                     </div>
 
-                    <!-- Priority Field -->
+                    <!-- Category -->
+                    <div class="form-group category-group">
+                        {{ form.category.label }}
+                        {{ form.category }}
+
+                        {% if form.category.errors %}
+                            <div class="field-errors">
+                                {{ form.category.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Priority -->
                     <div class="form-group">
                         {{ form.priority.label }}
-
                         {{ form.priority }}
 
                         {% if form.priority.errors %}
@@ -80,10 +86,9 @@
                         {% endif %}
                     </div>
 
-                    <!-- Reminder Date Field -->
+                    <!-- Reminder Date -->
                     <div class="form-group">
                         {{ form.reminder_date.label }}
-
                         {{ form.reminder_date }}
 
                         {% if form.reminder_date.errors %}
@@ -92,10 +97,10 @@
                             </div>
                         {% endif %}
                     </div>
-                    <!-- Reminder Time Field -->
+
+                    <!-- Reminder Time -->
                     <div class="form-group">
                         {{ form.reminder_time.label }}
-
                         {{ form.reminder_time }}
 
                         {% if form.reminder_time.errors %}
@@ -104,15 +109,18 @@
                             </div>
                         {% endif %}
                     </div>
-                </div>
 
-                <button type="submit" class="add-button" aria-label="افزودن وظیفه">
-                    <span>+</span>
-                    <span>افزودن وظیفه</span>
-                </button>
+                    <!-- Submit Button -->
+                    <button type="submit" class="add-button" aria-label="افزودن وظیفه">
+                        <span>+</span>
+                        <span>افزودن وظیفه</span>
+                    </button>
+
+                </div>
 
             </form>
         </section>
+
 
         <!-- Task List Section -->
         <section class="task-section">
@@ -139,7 +147,9 @@
 
             <!-- Filter Section -->
             <form method="GET" class="filter-form">
-                <label for="period">نمایش وظایف: </label>
+
+                <label for="period">نمایش وظایف:</label>
+
                 <select name="period" id="period" onchange="this.form.submit()">
                     <option value="today" {% if selected_period == 'today' %}selected{% endif %}>امروز</option>
                     <option value="tomorrow" {% if selected_period == 'tomorrow' %}selected{% endif %}>فردا</option>
@@ -148,8 +158,25 @@
                     <option value="no_date" {% if selected_period == 'no_date' %}selected{% endif %}>بدون تاریخ</option>
                     <option value="all" {% if selected_period == 'all' %}selected{% endif %}>همه وظایف</option>
                 </select>
-            </form>
 
+                <label for="category">نمایش طبق دسته‌بندی:</label>
+
+                <select name="category" id="category" onchange="this.form.submit()">
+
+                    <option value="all" {% if active_category == 'all' %}selected{% endif %}>
+                        همه دسته‌بندی‌ها
+                    </option>
+
+                    {% for category in categories %}
+                        <option value="{{ category.id }}"
+                            {% if active_category == category.id|stringformat:"s" %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+            </form>
             <!-- Tasks -->
             <ul class="task-list">
 
@@ -241,10 +268,10 @@
                                 ویرایش
                             </a>
 
-                            <a href="{% url 'delete_task' task.id %}"
-                               class="action-button delete">
-                                حذف
-                            </a>
+                            <form action="{% url 'delete_task' task.pk %}" method="POST">
+                                {% csrf_token %}
+                                <button type="submit" class="action-button delete">حذف</button>
+                            </form>
 
                         </div>
 

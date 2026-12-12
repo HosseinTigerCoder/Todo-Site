@@ -1,0 +1,52 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ویرایش دسته‌بندی</title>
+    <link rel="stylesheet" href="{% static 'css/categories.css' %}">
+</head>
+<body>
+
+    <main class="page-container">
+
+        <div class="form-card">
+            <div class="section-heading">
+                <div>
+                    <h2>ویرایش دسته‌بندی</h2>
+                    <p>نام جدید دسته‌بندی را وارد کن.</p>
+                </div>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    {{ form.name.label }}
+                    {{ form.name }}
+
+                    {% for error in form.name.errors %}
+                        <p class="error-message">{{ error }}</p>
+                    {% endfor %}
+                </div>
+
+                {% for error in form.non_field_errors %}
+                    <p class="error-message">{{ error }}</p>
+                {% endfor %}
+
+                <button type="submit" class="submit-button">
+                    ذخیره تغییرات
+                </button>
+
+                <a href="{% url 'categories' %}" class="back-link">
+                    بازگشت
+                </a>
+            </form>
+        </div>
+
+    </main>
+
+</body>
+</html>

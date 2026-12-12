@@ -7,7 +7,7 @@ from django.contrib.auth.hashers import check_password,make_password
 from .utils import generate_token
 from django.core.mail import send_mail
 from django.template.loader import render_to_string
-from django.utils.html import strip_tags
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 def login_form(request):
@@ -31,16 +31,17 @@ def signup(request):
         if form.is_valid():
             form.save()
             return redirect('login')
-        else:
-            messages.error(request,'نام کاربری یا رمز عبور اشتباه است.')
+        messages.error(request,'نام کاربری یا رمز عبور اشتباه است.')
+    else:
+        form = Signup_Form() 
 
-    form = Signup_Form()    
     return render(request,'signup.html',{'form':form})
 
 def logout_site(request):
     logout(request)
     return redirect('home')
 
+@login_required(login_url='login')
 def change_password(request):
     if request.method == 'POST':
         current_password = request.POST['current_password']
@@ -58,7 +59,7 @@ def change_password(request):
         user.password = make_password(new_password)
         user.save()
 
-        return redirect('password_changed.html')
+        return redirect('change_password_done')
     return render(request,'change-password.html')
 
 def change_password_done(request):
@@ -71,7 +72,7 @@ def send_email_reset(request):
         try:
             user = User.objects.get(email=email)
         except User.DoesNotExist:
-            return render(request,'reset_email.html',{'error':'کاربر یافت نشد.'})
+            return render(request,'reset_password_email.html',{'error': 'کاربر یافت نشد.'})
         
         token = generate_token(email)
 

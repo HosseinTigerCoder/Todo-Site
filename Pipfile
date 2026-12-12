@@ -9,6 +9,8 @@ django = "==5.2"
 django-jalali = "*"
 djangorestframework = "*"
 setuptools = "*"
+djangorestframework-simplejwt = "*"
+python-dotenv = "*"
 
 [dev-packages]
 

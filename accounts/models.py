@@ -3,7 +3,7 @@ from django.conf import settings
 from django.contrib.auth.models import AbstractBaseUser,PermissionsMixin,BaseUserManager
 from django.core.validators import RegexValidator
 
-# Create your models here.
+
 class UserManager(BaseUserManager):
     def create_user(self,phone,password=None,**extra_fields):
         if not phone:

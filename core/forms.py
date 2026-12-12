@@ -1,13 +1,15 @@
 from django import forms
-from .models import Task
-from jalali_date.widgets import AdminJalaliDateWidget,AdminSplitJalaliDateTime
-from jalali_date.fields import JalaliDateField,JalaliDateTimeField,SplitJalaliDateTimeField
+from .models import Task,Category
+from jalali_date.widgets import AdminJalaliDateWidget
+from jalali_date.fields import JalaliDateField
 from jalali_date import date2jalali
 from django.utils import timezone
-from datetime import datetime
+from datetime import datetime,time
 
 class EditTaskForm(forms.ModelForm):
-    reminder_date = JalaliDateField(label='تاریخ',widget=AdminJalaliDateWidget({'placeholder':date2jalali(timezone.now()).strftime('%Y/%m/%d')}))
+    reminder_date = JalaliDateField(label='تاریخ',
+                                    widget=AdminJalaliDateWidget({'placeholder':date2jalali(timezone.now()).strftime('%Y/%m/%d')}),
+                                    required=False)
     reminder_time = forms.TimeField(
         label='افزودن زمان یادآوری',
         required=False,
@@ -25,24 +27,34 @@ class EditTaskForm(forms.ModelForm):
             'status':'وضعیت',
         }
         
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
+
+        self.fields['category'].queryset = (
+            Category.objects.filter(user=user)
+            if user else Category.objects.none()
+        )
 
         if self.instance.reminder_date:
             reminder = timezone.localtime(self.instance.reminder_date)
-
-        self.initial['reminder_time'] = reminder.time()
+            self.initial['reminder_date'] = date2jalali(reminder)
+            self.initial['reminder_time'] = reminder.time()
+        else:
+            self.initial['reminder_time'] = None
 
     def clean(self):
-        self.cleaned_data = super().clean()
-        reminder_date = self.cleaned_data.get('reminder_date')
-        reminder_time = self.cleaned_data.get('reminder_time')
-        if reminder_date and reminder_time:
+        cleaned_data = super().clean()
+        reminder_date = cleaned_data.get('reminder_date')
+        reminder_time = cleaned_data.get('reminder_time')
+
+        if reminder_date:
+            if not reminder_time:
+                reminder_time = time(0,0)
             reminder_datetime = datetime.combine(reminder_date,reminder_time)
-            self.cleaned_data['reminder_date'] = timezone.make_aware(reminder_datetime,timezone.get_current_timezone())
+            cleaned_data['reminder_date'] = timezone.make_aware(reminder_datetime,timezone.get_current_timezone())
         else:
-            self.cleaned_data['reminder_date'] = None
-        return self.cleaned_data
+            cleaned_data['reminder_date'] = None
+        return cleaned_data
 
 class TaskForm(forms.ModelForm):
 
@@ -82,27 +94,25 @@ class TaskForm(forms.ModelForm):
         reminder_date = cleaned_data.get('reminder_date')
         reminder_time = cleaned_data.get('reminder_time')
 
-        if reminder_date and reminder_time:
-            reminder_datetime = datetime.combine(
-                reminder_date,
-                reminder_time
-            )
+        if reminder_date:
+            if not reminder_time:
+                reminder_time = time(0,0)
+            reminder_datetime = datetime.combine(reminder_date,reminder_time)
 
-            cleaned_data['reminder_date'] = timezone.make_aware(
-                reminder_datetime,
-                timezone.get_current_timezone()
-            )
-
-        elif reminder_date or reminder_time:
-            raise forms.ValidationError(
-                'برای یادآوری، هم تاریخ و هم ساعت را وارد کنید.'
-            )
-
+            cleaned_data['reminder_date'] = timezone.make_aware(reminder_datetime,timezone.get_current_timezone())
         else:
             cleaned_data['reminder_date'] = None
 
+
         return cleaned_data
 
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['category'].queryset = (
+            Category.objects.filter(user=user)
+            if user else Category.objects.none()
+        )
 
     def save(self, commit=True):
         instance = super().save(commit=False)
@@ -113,3 +123,10 @@ class TaskForm(forms.ModelForm):
             instance.save()
 
         return instance
+
+class CategoryForm(forms.ModelForm):
+    class Meta:
+        model = Category
+        fields = ['name']
+        labels = {'name':'نام دسته بندی'}
+        widgets = {'name':forms.TextInput(attrs={'placeholder':'مثلا برنامه نویسی'})}
